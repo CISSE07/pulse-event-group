@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@500;700&display=swap">
+<style>
+  html,body{margin:0}
+  body{width:1200px;height:630px;background:#0B1F3A;color:#F7F5F0;font-family:Manrope,sans-serif;position:relative;overflow:hidden}
+  .copy{position:absolute;left:80px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+  .logo{display:inline-flex;flex-direction:column;align-items:center;gap:6px;align-self:flex-start}
+  .logo b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:44px;letter-spacing:.08em;line-height:1}
+  .logo i{font-style:normal;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.4em}
+  .logo i::before,.logo i::after{content:"";width:22px;height:1px;background:#F7F5F0}
+  h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:76px;line-height:1}
+  h1 em{color:#C9A45C}
+  p{margin:0;font-size:20px;color:rgba(247,245,240,.78);line-height:1.5}
+  svg{display:block}
+  .photos{position:absolute;right:-30px;top:-20px;bottom:-20px;width:520px}
+  .ph{position:absolute;border:10px solid #F7F5F0;border-bottom-width:36px;box-shadow:0 30px 60px rgba(0,0,0,.45);background:#1C3A63 center/cover}
+</style></head>
+<body>
+  <div class="copy">
+    <span class="logo"><b>PULSE</b><i>EVENT GROUP</i></span>
+    <h1>Des événements qui font <em>vibrer</em>.</h1>
+    <svg width="220" height="44" viewBox="0 0 200 40"><path d="M0 20 H70 L80 20 L88 4 L98 36 L106 12 L112 20 H200" fill="none" stroke="#C9A45C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>Mariages · Entreprises · Soirées privées · Photobooth</p>
+  </div>
+  <div class="photos">
+    <div class="ph" style="width:250px;height:300px;left:30px;top:70px;transform:rotate(-7deg);background-image:url(../../public/hero/table-960.webp)"></div>
+    <div class="ph" style="width:250px;height:300px;left:230px;top:40px;transform:rotate(5deg);background-image:url(../../public/hero/soiree-960.webp)"></div>
+    <div class="ph" style="width:250px;height:300px;left:140px;top:300px;transform:rotate(-2deg);background-image:url(../../public/hero/photobooth-960.webp)"></div>
+  </div>
+</body></html>

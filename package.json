@@ -1,0 +1,22 @@
+{
+  "name": "pulse-event-group",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "npm run images",
+    "dev": "vite",
+    "images": "node scripts/images.mjs",
+    "build": "npm run images && vite build && cp dist/index.html dist/404.html",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "sharp": "^0.35.5",
+    "vite": "^7.1.0"
+  }
+}
