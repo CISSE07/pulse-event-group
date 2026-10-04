@@ -14,6 +14,7 @@ export const SOCIALS = [
   { label: 'Instagram', icon: 'instagram', href: '#' },
   { label: 'Facebook', icon: 'facebook', href: '#' },
   { label: 'TikTok', icon: 'tiktok', href: '#' },
+  { label: 'LinkedIn', icon: 'linkedin', href: '#' },
 ];
 
 export const NAV = [
