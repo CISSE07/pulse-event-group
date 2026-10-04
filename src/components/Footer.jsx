@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import SocialLinks from './SocialLinks.jsx';
 import { PULSE_PATH } from './PulseLine.jsx';
+import { smoothScrollTo } from '../scroll.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
@@ -40,7 +41,7 @@ function useMarkFill(ref) {
 export default function Footer() {
   const markRef = useRef(null);
   useMarkFill(markRef);
-  const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const toTop = () => smoothScrollTo(0);
 
   return (
     <footer className="footer">
