@@ -1,93 +1,151 @@
-# Purse Event Group
+# Pulse Event Group
 
+Site vitrine de **Pulse Event Group**, agence événementielle (mariages, événements d'entreprise, soirées privées, photobooth).
+Site monopage en React + Vite, avec une page par étude de cas.
 
+## Démarrer
 
-## Getting started
+Prérequis : Node.js 20 ou plus récent.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/CISSE07/purse-event-group.git
-git branch -M main
-git push -uf origin main
+```bash
+npm install
+npm run dev       # génère les images puis lance le serveur : http://localhost:5173
+npm run build     # génère les images puis construit le site dans dist/
+npm run preview   # sert le build localement pour le vérifier
+npm run images    # régénère seulement les images optimisées
 ```
 
-## Integrate with your tools
+## Variables d'environnement
 
-* [Set up project integrations](https://gitlab.com/CISSE07/purse-event-group/-/settings/integrations)
+Copier `.env.example` en `.env` (non versionné) et compléter :
 
-## Collaborate with your team
+| Variable | Rôle |
+|---|---|
+| `VITE_SITE_URL` | Adresse publique du site, sans `/` final (ex. `https://pulse-event.fr`). Indispensable pour que l'image de partage s'affiche sur WhatsApp, Facebook et LinkedIn |
+| `VITE_FORM_ENDPOINT` | Adresse d'envoi du formulaire de devis (voir ci-dessous) |
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Configuration
 
-## Test and Deploy
+### Formulaire de devis
 
-Use the built-in continuous integration in GitLab.
+Le formulaire envoie les demandes à l'adresse `VITE_FORM_ENDPOINT` :
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+- Avec [Formspree](https://formspree.io) (gratuit pour démarrer) : créer un formulaire, copier son adresse, puis relancer `npm run dev` ou `npm run build`.
+- Sans cette variable, le formulaire ouvre la messagerie du visiteur avec la demande déjà rédigée.
+- Les champs envoyés sont `type`, `date`, `date_flexible`, `place`, `guests`, `budget`, `message`, `name`, `email`, `phone` et `reach`. Un champ caché `website` sert de piège anti-robots.
 
-***
+### Coordonnées, réseaux, prise de rendez-vous
 
-# Editing this README
+Tout est dans `src/data.js` :
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+| Constante | Rôle |
+|---|---|
+| `CONTACT.email`, `CONTACT.phone`, `CONTACT.city` | Coordonnées affichées dans le contact et le menu mobile |
+| `CONTACT.whatsapp` | Numéro au format international sans `+` ni espaces (ex. `33612345678`). Fait apparaître le bouton WhatsApp |
+| `CONTACT.booking` | Lien de prise de rendez-vous (ex. Calendly). Fait apparaître le bouton « Réserver un appel » |
+| `SOCIALS` | Liens Instagram, Facebook et TikTok (`'#'` par défaut) |
 
-## Suggestions for a good README
+## Modifier le contenu
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Le contenu est centralisé dans **`src/data.js`**. Les valeurs entre crochets (`[EMAIL]`, `[Lieu]`, `[Prénom Nom]`…) sont des emplacements à remplacer.
 
-## Name
-Choose a self-explaining name for your project.
+| Constante | Contenu |
+|---|---|
+| `HERO_SLIDES` | Les 3 visuels du cadre animé du hero. Ajouter `video: '/hero/showreel.mp4'` pour afficher une vidéo à la place de la photo (format conseillé : vertical 4:5, MP4 H.264, muet, moins de 4 Mo) |
+| `GALLERY_EVENTS` | Les événements de la galerie. Les 8 premiers forment aussi la mosaïque du hero |
+| `HERO_MOSAIC` | Position et taille des 8 photos de la mosaïque |
+| `SERVICES` | Les cartes Prestations |
+| `PROCESS` | Les 4 étapes de « Comment on travaille » |
+| `TESTIMONIALS` | Les témoignages clients |
+| `PARTNERS` | Logos clients ou lieux partenaires : `{ name, logo: '/logos/xxx.svg' }` |
+| `CASE_STUDIES` | Contenu des pages d'études de cas, par identifiant (un exemple commenté est dans le fichier) |
+| `FORM` | Choix proposés dans le formulaire (types, invités, budgets) |
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Images
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Les photos sources (JPG ou PNG, au moins 1600 px de large si possible) vont dans **`images/`**. Elles se référencent dans `data.js` comme si elles étaient à la racine : `images/portfolio/p1.jpg` s'écrit `/portfolio/p1.jpg`.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+`npm run images` (lancé automatiquement par `dev` et `build`) les convertit en WebP en 480, 960 et 1600 px dans `public/`. Ces fichiers générés ne sont pas versionnés. Le composant `Img.jsx` laisse ensuite le navigateur charger la plus petite taille suffisante.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Les autres fichiers statiques (logos SVG, vidéo, icônes) vont directement dans `public/`.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Pages légales et FAQ
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- Les textes des pages `/mentions-legales` et `/confidentialite` sont dans `src/legal.js`. Ce sont des modèles, qui décrivent ce que fait réellement le site (formulaire, absence de cookies de suivi, polices Google). Ils sont à compléter et à faire relire.
+- Les questions fréquentes sont dans `FAQ` (`src/data.js`).
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Icônes et image de partage
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- `public/favicon.svg` est l'icône d'onglet. Après l'avoir modifiée, `node scripts/favicons.mjs` régénère `favicon.ico`, `apple-touch-icon.png` et `icon-512.png`.
+- `public/og-image.jpg` (1200 × 630) est l'aperçu affiché quand on partage le site. Son modèle est `scripts/og/og.html` : le modifier, puis en refaire une capture à 1200 × 630.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Ce que fait le site
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+L'accueil enchaîne : écran d'ouverture → hero → mosaïque puis spirale (galerie) → Prestations → Comment on travaille → Photobooth → Témoignages → Contact → footer.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+- **Écran d'ouverture** (`Loader.jsx`) : le logo et une ligne de pouls dorée. Affiché une fois par visite.
+- **Hero épinglé** (`Hero.jsx`, `HeroReel.jsx`) : sur grand écran, le hero reste fixe pendant le scroll. Le cadre photo rejoint le centre, la mosaïque se forme, puis les photos s'enroulent en une spirale que le scroll fait tourner. Un clic sur une photo ouvre sa fiche (`GalleryDetail.jsx`).
+  - La durée du blocage se règle avec `PIN_SCREENS` (en hauteurs d'écran).
+  - Le découpage de l'animation se règle avec l'objet `T` de `HeroReel.jsx`.
+- **Galerie mobile** (`Gallery.jsx`) : sur mobile, ou si le visiteur a demandé moins d'animations, la spirale est remplacée par une grille de photos.
+- **Études de cas** (`CaseStudy.jsx`) : une page par événement, à l'adresse `/realisations/<identifiant>` (ex. `/realisations/mariage-04`). L'identifiant est généré à partir de la catégorie et de la position dans `GALLERY_EVENTS`.
+- **Formulaire en 3 étapes** (`Contact.jsx`, `DatePicker.jsx`) : validation champ par champ et calendrier sur mesure en français.
+- **Header** (`Header.jsx`) : se cache au scroll vers le bas et réapparaît au scroll vers le haut. Un point doré suit la section en cours. Sur mobile, le menu s'ouvre en plein écran.
+- **FAQ** (`Faq.jsx`) : questions en accordéon, avant le formulaire.
+- **Pages légales** (`LegalPage.jsx`) : `/mentions-legales` et `/confidentialite`.
+- **Footer** (`Footer.jsx`) : le mot « PULSE » se remplit d'or au scroll, puis bat une fois arrivé en bas.
+- **Bouton devis fixe** (`StickyCta.jsx`) : sur mobile uniquement.
 
-## License
-For open source projects, say how it is licensed.
+### Accessibilité
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Les effets de scroll et les animations sont désactivés quand le système demande moins d'animations (`prefers-reduced-motion`).
+- Le menu, la fiche de la galerie et le calendrier se ferment avec Échap.
+- Le calendrier et la fiche de la galerie se pilotent aussi au clavier.
+
+## Organisation du code
+
+```
+src/
+  main.jsx          point d'entrée
+  App.jsx           choix de la page (accueil ou étude de cas) et ordre des sections
+  data.js           tout le contenu
+  legal.js          textes des pages légales
+  hooks.js          hooks partagés (mouvement réduit, taille d'un élément, visibilité, mode épinglé)
+  index.css         styles : variables de couleurs en haut (--navy, --ivory, --accent…)
+  components/       une section ou un élément d'interface par fichier
+images/             photos sources (converties par npm run images)
+public/             fichiers servis tels quels : favicon, image de partage, + images générées
+scripts/
+  images.mjs        conversion des photos en WebP
+  favicons.mjs      génération des icônes
+  og/og.html        modèle de l'image de partage
+```
+
+Il n'y a pas de bibliothèque de routage : `App.jsx` lit l'adresse de la page. Les liens internes sont de simples liens HTML (`/#contact`, `/realisations/...`).
+
+## Déploiement
+
+`npm run build` produit un site statique dans `dist/`, à servir tel quel.
+
+- Le build copie `index.html` en `404.html`, pour que les adresses `/realisations/...`, `/mentions-legales` et `/confidentialite` fonctionnent sur un hébergement statique (GitLab Pages, Netlify, etc.).
+- Les chemins sont absolus (`/hero/...`, `/realisations/...`) : le site doit être servi **à la racine d'un domaine** (ex. `pulse-event.fr`). Sur une adresse GitLab Pages de projet du type `cisse07.gitlab.io/purse-event-group/`, il faudrait adapter l'option `base` de Vite et les chemins.
+
+## Photos et licences
+
+Les photos actuelles viennent d'[Unsplash](https://unsplash.com/license) (usage commercial libre) et servent à remplir le site en attendant les photos des vrais événements :
+
+- Hero : Aleksandr Popov (@5tep5), M F (@mfe1), iCanvas Booth (@icanvasphotobooth).
+- Mosaïque et galerie : photos Unsplash libres de droits.
+
+## À compléter avant la mise en ligne
+
+- [ ] Email, téléphone, ville (`CONTACT`)
+- [ ] Liens des réseaux sociaux (`SOCIALS`)
+- [ ] `VITE_FORM_ENDPOINT` pour recevoir les demandes
+- [ ] Photos des prestations (`SERVICES`, encore des emplacements beiges)
+- [ ] Photos et vidéo des vrais événements (hero, galerie)
+- [ ] Témoignages et logos partenaires
+- [ ] Contenu des études de cas (`CASE_STUDIES`)
+- [ ] `VITE_SITE_URL` (aperçu des liens partagés)
+- [ ] Textes des pages légales (`src/legal.js`), à faire relire
+- [ ] Réponses de la FAQ (`FAQ`)
