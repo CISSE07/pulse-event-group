@@ -65,7 +65,7 @@ button { font: inherit; }
 .btn--sm { padding: 16px 28px; font-size: 15px; }
 .btn--accent { background: var(--accent); color: var(--navy); --water: var(--ivory); --water-ink: var(--navy); }
 .btn--dark { background: var(--navy); color: var(--ivory); align-self: flex-start; --water: var(--accent); --water-ink: var(--navy); }
-.btn--outline { padding: 14px 26px; border: 1px solid var(--accent); color: var(--accent); font-size: 15px; font-weight: 600; --water: var(--accent); --water-ink: var(--navy); }
+.btn--outline { padding: 14px 26px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-size: 15px; font-weight: 600; --water: var(--accent); --water-ink: var(--navy); }
 
 /* ---------- Effet « eau » au survol des boutons ----------
    Deux vagues (::before opaque, ::after translucide) montent depuis le bas
@@ -813,6 +813,7 @@ html.is-entering .header__nav, html.is-entering .header__cta, html.is-entering .
 .contact__direct span { color: var(--accent-ink); }
 .contact__direct a:hover { color: var(--accent-ink); }
 .contact .btn--outline { border-color: var(--navy); color: var(--navy); --water: var(--navy); --water-ink: var(--ivory); }
+.contact .btn--outline:hover, .contact .btn--outline:focus-visible { color: var(--water-ink); }
 /* Sur la carte blanche, l'eau ivoire ne se verrait pas : remplissage bleu nuit, texte doré */
 .contact .btn--accent { --water: var(--navy); --water-ink: var(--accent); }
 .contact .form-card { background: #FFFFFF; border-color: rgba(11, 31, 58, .08); box-shadow: 0 30px 70px rgba(11, 31, 58, .1); }
