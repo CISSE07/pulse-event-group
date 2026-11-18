@@ -4,6 +4,7 @@ import Footer from './Footer.jsx';
 import PulseLine from './PulseLine.jsx';
 import { CASE_STUDIES, GALLERY_EVENTS } from '../data.js';
 import Img from './Img.jsx';
+import Arrow from './Arrow.jsx';
 
 const fill = (value, placeholder) => value || placeholder;
 
@@ -46,7 +47,7 @@ export default function CaseStudy({ slug }) {
       <div className="dark-top"><Header /></div>
       <main className="case">
         <section className="case__hero">
-          <a href="/#realisations" className="case__back">← Toutes les réalisations</a>
+          <a href="/#realisations" className="case__back"><Arrow dir="left" />Toutes les réalisations</a>
           <div className="eyebrow eyebrow--accent">{ev.cat}</div>
           <h1 className="case__title">{title}</h1>
           <dl className="case__meta">
@@ -102,7 +103,7 @@ export default function CaseStudy({ slug }) {
         <section className="case__cta">
           <h2 className="contact__title">Un projet <em>similaire</em> ?</h2>
           <a href="/#contact" className="btn btn--accent">Demander un devis</a>
-          <a href={`/realisations/${next.slug}`} className="link link--light">Réalisation suivante : {next.cat.toLowerCase()} →</a>
+          <a href={`/realisations/${next.slug}`} className="link link--light">Réalisation suivante : {next.cat.toLowerCase()}<Arrow /></a>
         </section>
       </main>
       <Footer />

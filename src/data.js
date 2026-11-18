@@ -34,9 +34,9 @@ export const HERO_SLIDES = [
 ];
 
 export const SERVICES = [
-  { title: 'Mariages', text: 'De la cérémonie à la dernière danse, une organisation sereine.', photo: '[Photo — mariage]' },
-  { title: 'Entreprises', text: 'Séminaires, lancements de produit, soirées de fin d’année.', photo: '[Photo — séminaire]' },
-  { title: 'Soirées privées', text: 'Anniversaires, galas et fêtes de famille, à votre image.', photo: '[Photo — soirée privée]' },
+  { title: 'Mariages', text: 'De la cérémonie à la dernière danse, une organisation sereine.', image: '/prestations/mariages.jpg', alt: 'Cérémonie de mariage en plein air sous une arche fleurie' },
+  { title: 'Entreprises', text: 'Séminaires, lancements de produit, soirées de fin d’année.', image: '/prestations/entreprises.jpg', alt: 'Salle de conférence comble lors d’un événement d’entreprise' },
+  { title: 'Soirées privées', text: 'Anniversaires, galas et fêtes de famille, à votre image.', image: '/prestations/soirees.jpg', alt: 'Invités souriants autour d’une table de dîner festive' },
 ];
 
 // Événements de la galerie. Les 8 premiers forment aussi la mosaïque du hero.

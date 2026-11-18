@@ -4,7 +4,7 @@
 export const LEGAL_PAGES = {
   'mentions-legales': {
     title: 'Mentions légales',
-    updated: '[date de mise à jour]',
+    updated: '18 novembre 2026',
     sections: [
       {
         title: 'Éditeur du site',
@@ -19,13 +19,12 @@ export const LEGAL_PAGES = {
       },
       {
         title: 'Hébergement',
-        paragraphs: ['Le site est hébergé par [nom de l’hébergeur], [adresse de l’hébergeur], [téléphone ou site de l’hébergeur].'],
+        paragraphs: ['Le site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis (vercel.com).'],
       },
       {
         title: 'Propriété intellectuelle',
         paragraphs: [
-          'L’ensemble des contenus du site (textes, logo, identité visuelle, photographies, vidéos) est protégé par le droit d’auteur. Toute reproduction ou réutilisation sans autorisation écrite préalable est interdite.',
-          'Crédits photos : [vos photographes]. Certaines photographies proviennent d’Unsplash et sont utilisées selon la licence Unsplash.',
+          'L’ensemble des contenus du site est protégé par le droit d’auteur. Toute reproduction ou réutilisation sans autorisation écrite préalable est interdite.',
         ],
       },
       {
@@ -39,7 +38,7 @@ export const LEGAL_PAGES = {
 
   confidentialite: {
     title: 'Politique de confidentialité',
-    updated: '[date de mise à jour]',
+    updated: '18 novembre 2026',
     sections: [
       {
         title: 'Responsable du traitement',
@@ -49,7 +48,8 @@ export const LEGAL_PAGES = {
         title: 'Données collectées',
         paragraphs: [
           'Lorsque vous envoyez une demande de devis, nous recevons les informations que vous saisissez : nom, adresse email, téléphone (facultatif), type d’événement, date, lieu, nombre d’invités, budget envisagé, message et moyen de contact préféré.',
-          'Aucune autre donnée personnelle n’est collectée par le site.',
+          'Lors de chaque visite, l’hébergeur Vercel enregistre automatiquement des journaux techniques (adresse IP, date et heure, page demandée, navigateur). Ils servent uniquement à faire fonctionner le site et à le protéger contre les abus, et sont conservés pour une durée limitée par Vercel.',
+          'Le formulaire contient un champ invisible qui permet d’écarter les envois automatiques des robots, sans aucun suivi des visiteurs. Aucune autre donnée personnelle n’est collectée par le site.',
         ],
       },
       {
@@ -62,12 +62,13 @@ export const LEGAL_PAGES = {
       {
         title: 'Destinataires',
         paragraphs: [
-          'Les demandes sont lues par l’équipe de [raison sociale]. Elles transitent par le service d’envoi de formulaires [Formspree / autre service], qui agit en tant que sous-traitant [préciser la localisation des serveurs et les garanties en cas de transfert hors de l’Union européenne].',
+          'Les demandes sont lues par l’équipe de [raison sociale]. Elles sont traitées par une fonction hébergée chez Vercel (États-Unis), puis transmises par email via la messagerie Gmail de Google, au moyen de la bibliothèque d’envoi Nodemailer. Ces prestataires agissent en tant que sous-traitants ; les transferts vers les États-Unis sont encadrés par les clauses contractuelles types de la Commission européenne.',
+          'Un email de confirmation reprenant votre demande vous est envoyé à l’adresse indiquée.',
         ],
       },
       {
         title: 'Durée de conservation',
-        paragraphs: ['Les demandes sont conservées [durée, par exemple 3 ans à compter du dernier contact], puis supprimées.'],
+        paragraphs: ['Le site ne conserve aucune demande : il n’a pas de base de données. Votre demande existe uniquement sous forme d’email dans la messagerie de [raison sociale], où elle est gardée le temps de vous répondre et de suivre votre projet, puis supprimée.'],
       },
       {
         title: 'Vos droits',
@@ -80,7 +81,7 @@ export const LEGAL_PAGES = {
         title: 'Cookies et stockage',
         paragraphs: [
           'Le site n’utilise ni cookie publicitaire ni outil de mesure d’audience. Il enregistre seulement, dans votre navigateur et pour la durée de la visite, le fait que l’animation d’ouverture a déjà été vue.',
-          'Les polices de caractères sont chargées depuis les serveurs de Google Fonts, ce qui transmet votre adresse IP à Google. [Supprimer ce paragraphe si les polices sont hébergées sur le site.]',
+          'Les polices de caractères sont chargées depuis les serveurs de Google Fonts, ce qui transmet votre adresse IP à Google lors de l’affichage des pages.',
         ],
       },
     ],
