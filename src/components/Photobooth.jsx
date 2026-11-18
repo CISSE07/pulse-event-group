@@ -4,7 +4,7 @@ export default function Photobooth() {
   return (
     <section id="photobooth" className="section photobooth">
       <Img
-        src="/photobooth-logo.jpg"
+        src="/photobooth-logo.png"
         sizes="(max-width: 900px) 260px, 400px"
         alt="Logo Photobooth Pulse Event Group"
         className="photobooth__logo"

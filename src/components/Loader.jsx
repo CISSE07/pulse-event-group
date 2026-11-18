@@ -15,7 +15,7 @@ const IDLE_SPEED = 1 / 1.6; // en attente : un passage toutes les 1,6 s
 const RACE_SPEED = 1 / 0.36; // à la fin de l'accélération : un passage toutes les 0,36 s
 const RACE_TIME = 2.6; // durée de l'accélération (s), soit 4 à 5 passages
 const SPIKE = 0.49; // position du pic sur la ligne (0 = début, 1 = fin)
-const GOLD = '#C9A45C';
+const GOLD = '#B8955A';
 
 function shouldShow() {
   try {

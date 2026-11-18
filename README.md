@@ -111,7 +111,7 @@ src/
   data.js           tout le contenu
   legal.js          textes des pages légales
   hooks.js          hooks partagés (mouvement réduit, taille d'un élément, visibilité, mode épinglé)
-  index.css         styles : variables de couleurs en haut (--navy, --ivory, --accent…)
+  index.css         styles : variables de couleurs en haut (--dark, --cream, --accent…)
   components/       une section ou un élément d'interface par fichier
 images/             photos sources (converties par npm run images)
 public/             fichiers servis tels quels : favicon, image de partage, + images générées
