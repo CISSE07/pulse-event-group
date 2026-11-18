@@ -52,6 +52,11 @@ export const GALLERY_EVENTS = [
   { cat: 'MARIAGE', image: '/hero/table.jpg', alt: 'Longue table de mariage aux bougies', services: ['Organisation complète', 'Décoration', 'Photobooth'] },
   { cat: 'SOIRÉE PRIVÉE', image: '/hero/soiree.jpg', alt: 'Soirée sous un lustre en cristal', services: ['Décoration', 'Coordination'] },
   { cat: 'PHOTOBOOTH', image: '/hero/photobooth.jpg', alt: 'Invitée devant le fond du photobooth', services: ['Photobooth', 'Animation'] },
+  { cat: 'PHOTOBOOTH', image: '/galerie/photobooth-6.jpg', alt: 'Invitée surprise devant le photobooth et ses néons', services: ['Photobooth', 'Animation'] },
+  { cat: 'PHOTOBOOTH', image: '/galerie/photobooth-7.jpg', alt: 'Trois amies qui posent au photobooth', services: ['Photobooth', 'Animation'] },
+  { cat: 'REMISE DE DIPLÔME', image: '/galerie/photobooth-8.jpg', alt: 'Invitées devant l’arche de ballons de la remise de diplôme', services: ['Décoration', 'Photobooth'] },
+  { cat: 'REMISE DE DIPLÔME', image: '/galerie/photobooth-9.jpg', alt: 'Quatre amies devant l’arche de ballons', services: ['Décoration', 'Photobooth'] },
+  { cat: 'REMISE DE DIPLÔME', image: '/galerie/photobooth-10.jpg', alt: 'Groupe d’invitées en plein soleil devant les ballons', services: ['Décoration', 'Photobooth'] },
 ];
 
 // Emplacements de la mosaïque du hero (une case par photo de GALLERY_EVENTS, dans l'ordre).
