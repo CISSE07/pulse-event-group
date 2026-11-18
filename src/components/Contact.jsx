@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import PulseLine from './PulseLine.jsx';
 import DatePicker from './DatePicker.jsx';
 import { CONTACT, FORM } from '../data.js';
+import Arrow from './Arrow.jsx';
 
 const STEPS = ['Votre événement', 'Les détails', 'Vos coordonnées'];
 
@@ -248,7 +249,7 @@ export default function Contact() {
 
             <div className="mform__nav">
               {step > 0 ? (
-                <button type="button" className="mform__back" onClick={() => goTo(step - 1)}>← Retour</button>
+                <button type="button" className="mform__back" onClick={() => goTo(step - 1)}><Arrow dir="left" />Retour</button>
               ) : (
                 <span />
               )}

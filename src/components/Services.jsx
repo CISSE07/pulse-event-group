@@ -1,3 +1,4 @@
+import Img from './Img.jsx';
 import { SERVICES } from '../data.js';
 
 export default function Services() {
@@ -16,7 +17,7 @@ export default function Services() {
       <div className="services__grid">
         {SERVICES.map((s) => (
           <article key={s.title} className="service">
-            <div className="placeholder service__photo">{s.photo}</div>
+            <Img className="service__photo" src={s.image} alt={s.alt} sizes="(max-width: 900px) 100vw, 33vw" />
             <h3 className="service__title">{s.title}</h3>
             <p className="service__text">{s.text}</p>
           </article>

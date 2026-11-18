@@ -2,8 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { GALLERY_EVENTS } from '../data.js';
 import Img from './Img.jsx';
 
-// Quatre autres photos de la galerie, pour les vignettes de la fiche.
-const thumbsOf = (i) => [1, 2, 3, 4].map((d) => GALLERY_EVENTS[(i + d) % GALLERY_EVENTS.length]);
 
 // État de la fiche : quelle photo est ouverte, et depuis quel rectangle à l'écran elle s'ouvre.
 export function useGalleryDetail(count) {
@@ -86,43 +84,30 @@ export default function GalleryDetail({ detail, onClose, onGo }) {
         className={`detail ${closing ? 'closing' : 'opening'}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Détail de l’événement"
+        aria-label="Photo de la galerie"
         style={vars || { visibility: 'hidden' }}
       >
-        <div className={`dphoto ${swapCls}`} key={`p${swap}`}>
-          <div className="dphoto__in">
-            <Img src={ev.image} alt={ev.alt} loading="eager" sizes="(max-width: 900px) 100vw, 740px" />
+        <div className="lb">
+          <div className={`lb__stage ${swapCls}`} key={`p${swap}`}>
+            <Img className="lb__img" src={ev.image} alt={ev.alt} loading="eager" sizes="(max-width: 900px) 100vw, 1200px" />
           </div>
-        </div>
-        <div className={`dinfo ${swapCls}`} key={`i${swap}`}>
-          <div className="fi dinfo__top" style={{ '--i': 0 }}>
-            <span className="eyebrow eyebrow--accent">{ev.cat}</span>
-            <span className="dinfo__num">{String(index + 1).padStart(2, '0')} / {count}</span>
-          </div>
-          <h3 className="fi dinfo__title" style={{ '--i': 1 }}>[Nom de l’événement]</h3>
-          <div className="fi stack-6" style={{ '--i': 2 }}>
-            <div className="drow"><b>DATE</b><span>[Date]</span></div>
-            <div className="drow"><b>LIEU</b><span>[Lieu]</span></div>
-            <div className="drow"><b>INVITÉS</b><span>[Nombre d’invités]</span></div>
-          </div>
-          <p className="fi dinfo__text" style={{ '--i': 3 }}>
-            [Description de l’événement : l’ambiance, le déroulé, les temps forts et ce qui l’a rendu unique.]
-          </p>
-          <div className="fi chips" style={{ '--i': 4 }}>
-            {ev.services.map((s) => <span key={s} className="chip">{s}</span>)}
-          </div>
-          <div className="fi thumbs" style={{ '--i': 5 }}>
-            {thumbsOf(index % GALLERY_EVENTS.length).map((t) => <Img key={t.image} src={t.image} alt="" sizes="120px" />)}
-          </div>
-          <div className="fi dinfo__foot" style={{ '--i': 6 }}>
-            <a href={`/realisations/${ev.slug}`} className="btn btn--accent btn--sm">Voir l’étude de cas</a>
-            <div className="dinfo__nav">
-              <button type="button" className="round-btn" aria-label="Événement précédent" onClick={() => onGo((index + count - 1) % count)}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-              </button>
-              <button type="button" className="round-btn" aria-label="Événement suivant" onClick={() => onGo((index + 1) % count)}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </button>
+          <button type="button" className="round-btn lb__arrow lb__arrow--prev" aria-label="Photo précédente" onClick={() => onGo((index + count - 1) % count)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+          </button>
+          <button type="button" className="round-btn lb__arrow lb__arrow--next" aria-label="Photo suivante" onClick={() => onGo((index + 1) % count)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+          <div className="lb__bar">
+            <span className="lb__count">{String(index + 1).padStart(2, '0')} / {count}</span>
+            <div className="lb__thumbs">
+              {Array.from({ length: 6 }, (_, k) => (index + 1 + k) % count).map((i) => {
+                const t = GALLERY_EVENTS[i % GALLERY_EVENTS.length];
+                return (
+                  <button key={i} type="button" className="lb__thumb" aria-label={`Voir la photo ${i + 1}`} onClick={() => onGo(i)}>
+                    <Img src={t.image} alt="" sizes="120px" />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
