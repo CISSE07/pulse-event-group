@@ -1,7 +1,8 @@
 // Contenu du site. Les valeurs entre crochets sont à remplacer par les vraies infos.
 export const CONTACT = {
-  email: '[EMAIL]',
-  phone: '[TÉLÉPHONE]',
+  email: 'Groupeventpulse@gmail.com',
+  // Numéros affichés (le premier sert aussi au lien d'appel principal).
+  phones: ['07 68 64 95 73', '07 81 64 97 57'],
   city: '[VILLE]',
   // Numéro au format international sans « + » ni espaces (ex. 33612345678) : affiche le bouton WhatsApp.
   whatsapp: '',
@@ -11,14 +12,13 @@ export const CONTACT = {
 
 // Liens des réseaux sociaux : remplacer '#' par l'adresse de vos comptes.
 export const SOCIALS = [
-  { label: 'Instagram', icon: 'instagram', href: '#' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/groupevent_pulse/' },
   { label: 'Facebook', icon: 'facebook', href: '#' },
-  { label: 'TikTok', icon: 'tiktok', href: '#' },
+  { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@pulse.event.group' },
   { label: 'LinkedIn', icon: 'linkedin', href: '#' },
 ];
 
 export const NAV = [
-  { label: 'Prestations', href: '/#prestations' },
   { label: 'Réalisations', href: '/#realisations' },
   { label: 'Photobooth', href: '/#photobooth' },
   { label: 'Contact', href: '/#contact' },
@@ -93,10 +93,10 @@ export const CASE_STUDIES = {
 };
 
 export const PROCESS = [
-  { title: 'Premier échange', text: 'Un appel pour comprendre votre projet : la date, le lieu, vos invités, l’ambiance que vous imaginez et votre budget.' },
-  { title: 'Proposition sur mesure', text: 'Nous revenons avec un concept, une sélection de prestataires et un devis détaillé, ajusté jusqu’à ce qu’il vous ressemble.' },
-  { title: 'Préparation', text: 'Nous coordonnons lieu, décoration, traiteur et animations. Vous suivez l’avancement sans avoir à tout gérer.' },
-  { title: 'Le jour J', text: 'Notre équipe est sur place du montage au démontage. Vous n’avez qu’une chose à faire : profiter.' },
+  { title: 'Votre demande', text: 'Vous nous indiquez la date, le lieu, le type d’événement et le nombre d’invités. Nous vous répondons rapidement.' },
+  { title: 'Devis et réservation', text: 'Vous recevez un devis détaillé. Votre date est réservée dès la signature du devis et le versement de l’acompte.' },
+  { title: 'Votre habillage photo', text: 'Nous créons le template de vos photos à votre image : couleurs, prénoms, logo ou thème de la soirée.' },
+  { title: 'Le jour J', text: 'Notre équipe installe la borne, l’anime pendant l’événement puis la démonte. Vos photos numériques suivent sous 72 heures environ.' },
 ];
 
 export const TESTIMONIALS = [
@@ -113,39 +113,39 @@ export const FORM = {
   // VITE_FORM_ENDPOINT=https://formspree.io/f/xxxxxxx
   // Sans adresse, le formulaire ouvre la messagerie du visiteur.
   endpoint: import.meta.env.VITE_FORM_ENDPOINT || '',
-  types: ['Mariage', 'Entreprise', 'Soirée privée', 'Photobooth', 'Autre'],
+  types: ['Mariage', 'Anniversaire', 'Événement d’entreprise', 'Soirée privée', 'Autre'],
   guests: ['Moins de 50', '50 à 150', '150 à 300', 'Plus de 300'],
-  budgets: ['Moins de 5 000 €', '5 000 à 15 000 €', '15 000 à 40 000 €', 'Plus de 40 000 €', 'À définir ensemble'],
+  durations: ['2 heures', '3 heures', '4 heures', '5 heures ou plus', 'À définir ensemble'],
 };
 
 // Questions fréquentes. Les réponses entre crochets dépendent de votre fonctionnement : à compléter.
 export const FAQ = [
   {
     q: 'Dans quelle zone intervenez-vous ?',
-    a: '[Zone d’intervention : ville, région, déplacements possibles ailleurs en France ou à l’étranger, et conditions de déplacement.]',
+    a: 'Nous sommes basés à Villejuif et intervenons en Île-de-France. Au-delà, le déplacement est possible : les frais sont indiqués sur le devis.',
   },
   {
-    q: 'Combien de temps à l’avance faut-il vous contacter ?',
-    a: '[Délai conseillé selon le type d’événement, par exemple pour un mariage et pour une soirée.] Plus l’échange a lieu tôt, plus le choix de lieux et de prestataires est large.',
+    q: 'Combien de temps à l’avance faut-il réserver ?',
+    a: '[Délai conseillé, par exemple pour un mariage et pour une soirée.] La date n’est bloquée qu’à la signature du devis et au versement de l’acompte : plus tôt vous réservez, plus vous avez de chances d’avoir la date souhaitée.',
   },
   {
-    q: 'Quel budget prévoir ?',
-    a: 'Chaque événement est construit sur mesure : le budget dépend surtout du nombre d’invités, du lieu et des prestations choisies. [Fourchettes indicatives ou prix « à partir de ». Précisez si le premier rendez-vous et le devis sont gratuits.]',
+    q: 'Quel est le tarif du photobooth ?',
+    a: 'Chaque prestation fait l’objet d’un devis : le prix dépend surtout de la durée, du nombre de tirages et des options choisies. [Prix « à partir de », si vous souhaitez l’afficher.]',
   },
   {
-    q: 'Comment se passe le premier échange ?',
-    a: 'Un appel ou un rendez-vous pour comprendre votre projet : la date, le lieu, vos invités, l’ambiance souhaitée et votre budget. Nous revenons ensuite avec un concept et un devis détaillé.',
+    q: 'Les invités repartent-ils avec leurs photos ?',
+    a: 'Oui, les photos sont imprimées pendant l’événement. Vous recevez aussi l’ensemble des photos numériques sous 72 heures environ.',
   },
   {
-    q: 'Peut-on réserver uniquement le photobooth ?',
-    a: '[Conditions de location du photobooth seul : durée, livraison, installation, impressions, tarif.]',
+    q: 'Peut-on personnaliser les photos ?',
+    a: 'Oui : nous créons un habillage photo (template) à votre image, avec vos couleurs, vos prénoms, votre logo ou le thème de la soirée.',
   },
   {
-    q: 'Travaillez-vous avec nos propres prestataires ?',
-    a: '[Votre position : par exemple, oui, nous coordonnons volontiers un traiteur ou un photographe que vous avez déjà choisi.]',
+    q: 'De quoi avez-vous besoin sur place ?',
+    a: 'Un espace suffisant, de préférence à l’abri des intempéries, une prise électrique à proximité et un accès pour installer le matériel.',
   },
   {
-    q: 'Êtes-vous présents le jour de l’événement ?',
-    a: 'Oui : notre équipe est sur place du montage au démontage et coordonne l’ensemble des prestataires, pour que vous n’ayez qu’à profiter.',
+    q: 'Êtes-vous présents pendant l’événement ?',
+    a: 'Oui : notre équipe installe la borne, l’anime pendant toute la prestation puis la démonte. Le matériel n’est jamais laissé seul.',
   },
 ];

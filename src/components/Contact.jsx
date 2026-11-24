@@ -13,7 +13,7 @@ const LABELS = {
   date_flexible: 'Date à définir',
   place: 'Lieu',
   guests: 'Nombre d’invités',
-  budget: 'Budget',
+  duration: 'Durée souhaitée',
   message: 'Message',
   name: 'Nom',
   email: 'Email',
@@ -24,7 +24,7 @@ const LABELS = {
 const ERRORS = {
   type: 'Choisissez un type d’événement.',
   guests: 'Indiquez une estimation du nombre d’invités.',
-  budget: 'Choisissez une fourchette de budget.',
+  duration: 'Indiquez une durée, même approximative.',
   message: 'Dites-nous en quelques mots ce que vous imaginez.',
   name: 'Indiquez votre nom.',
   email: 'Indiquez une adresse email valide.',
@@ -147,11 +147,11 @@ export default function Contact() {
           Parlons de votre <em>événement</em>.
         </h2>
         <p className="lead lead--muted">
-          Trois étapes, deux minutes : nous revenons vers vous rapidement avec une première proposition.
+          Trois étapes, deux minutes : nous revenons vers vous rapidement avec un devis.
         </p>
         <ul className="contact__direct">
           <li><span>Email</span><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-          <li><span>Téléphone</span><a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a></li>
+          <li><span>Téléphone</span><span className="contact__phones">{CONTACT.phones.map((p) => <a key={p} href={`tel:+33${p.replace(/\s/g, '').slice(1)}`}>{p}</a>)}</span></li>
         </ul>
         {(CONTACT.whatsapp || CONTACT.booking) && (
           <div className="contact__quick">
@@ -229,7 +229,7 @@ export default function Contact() {
             <div ref={(el) => (stepRefs.current[1] = el)} className={`mform__step${step === 1 ? ' is-on' : ''}`} hidden={step !== 1} style={{ '--dir': dir }}>
               <h3 className="mform__title">Quelques détails pour bien vous conseiller.</h3>
               <Chips name="guests" legend="Nombre d’invités" options={FORM.guests} error={errors.guests} required />
-              <Chips name="budget" legend="Budget envisagé" options={FORM.budgets} error={errors.budget} required />
+              <Chips name="duration" legend="Durée du photobooth" options={FORM.durations} error={errors.duration} required />
               <Field name="message" label="Vos envies : l’ambiance, les moments importants, vos inspirations…" textarea rows={4} required error={errors.message} />
             </div>
 

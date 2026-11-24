@@ -65,7 +65,7 @@ export default function Process() {
     <section id="methode" className="section process">
       <div className="process__head">
         <div className="eyebrow eyebrow--accent">COMMENT ON TRAVAILLE</div>
-        <h2 className="h2">De la première idée au dernier invité.</h2>
+        <h2 className="h2">De votre demande au jour J.</h2>
         <PulseLine width={160} />
       </div>
       <div ref={ref} className="process__flow" style={{ '--p': p.toFixed(4) }}>
