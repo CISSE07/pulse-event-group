@@ -78,6 +78,8 @@ export const LEGAL_PAGES = {
         title: 'Destinataires',
         paragraphs: [
           'Les données sont destinées à PULSE EVENT GROUP uniquement. Elles ne sont ni revendues ni cédées à des tiers à des fins commerciales. Elles peuvent être traitées par nos prestataires techniques (hébergeur, outil de messagerie) agissant pour notre compte.',
+          'Les polices de caractères du site sont chargées depuis les serveurs de Google Fonts (Google), ce qui transmet votre adresse IP à Google lors de l’affichage des pages.',
+          'Le site ne dépose aucun cookie.',
         ],
       },
       {
@@ -90,16 +92,6 @@ export const LEGAL_PAGES = {
         title: 'Vos droits',
         paragraphs: [
           `Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données, ainsi que du droit de définir des directives relatives à leur sort après votre décès. Ces droits s’exercent à : ${CONTACT_EMAIL}. Vous pouvez introduire une réclamation auprès de la CNIL (www.cnil.fr).`,
-        ],
-      },
-      {
-        title: 'Politique de cookies',
-        paragraphs: [
-          'Un cookie est un petit fichier déposé sur votre terminal lors de la visite d’un site.',
-          'Les polices de caractères du site sont chargées depuis les serveurs de Google Fonts (Google), ce qui transmet votre adresse IP à Google lors de l’affichage des pages. Aucun cookie n’est déposé à cette occasion.',
-          'Cookies strictement nécessaires : indispensables au fonctionnement et à la sécurité du site, ils ne requièrent pas de consentement.',
-          'Cookies de mesure d’audience et de suivi publicitaire (statistiques, pixel de réseaux sociaux tel que Meta, Google Analytics, etc.) : ils ne sont déposés qu’après recueil de votre consentement via un bandeau dédié, conformément aux recommandations de la CNIL.',
-          'Vous pouvez à tout moment retirer votre consentement ou configurer votre navigateur pour refuser les cookies. [À adapter : si vous utilisez un pixel Meta ou Google Analytics, un bandeau de consentement doit être effectivement installé sur le site.]',
         ],
       },
     ],
