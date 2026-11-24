@@ -2,11 +2,9 @@ import { useEffect } from 'react';
 import Loader from './components/Loader.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import Services from './components/Services.jsx';
 import Process from './components/Process.jsx';
 import Gallery from './components/Gallery.jsx';
 import Photobooth from './components/Photobooth.jsx';
-import Testimonials from './components/Testimonials.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import StickyCta from './components/StickyCta.jsx';
@@ -33,10 +31,8 @@ function Home() {
       <Hero />
       <main>
         {!pinned && <Gallery />}
-        <Services />
         <Process />
         <Photobooth />
-        <Testimonials />
         <Faq />
         <Contact />
       </main>
@@ -50,7 +46,7 @@ export default function App() {
   const path = window.location.pathname.replace(/\/$/, '');
   const match = path.match(/^\/realisations\/([^/]+)$/);
   if (match) return <CaseStudy slug={decodeURIComponent(match[1])} />;
-  if (path === '/mentions-legales') return <LegalPage page="mentions-legales" />;
-  if (path === '/confidentialite') return <LegalPage page="confidentialite" />;
+  const legal = path.slice(1);
+  if (['mentions-legales', 'confidentialite', 'cgu', 'cgv'].includes(legal)) return <LegalPage key={legal} page={legal} />;
   return <Home />;
 }

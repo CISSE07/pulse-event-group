@@ -44,7 +44,7 @@ function onMagnetLeave(e) {
 export default function SocialLinks({ className = '' }) {
   return (
     <ul className={`socials ${className}`}>
-      {SOCIALS.map((s) => (
+      {SOCIALS.filter((s) => s.href && s.href !== '#').map((s) => (
         <li key={s.label}>
           <a
             href={s.href}

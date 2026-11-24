@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import SocialLinks from './SocialLinks.jsx';
+import { LEGAL_ORDER, LEGAL_PAGES } from '../legal.js';
 import { PULSE_PATH } from './PulseLine.jsx';
 import { smoothScrollTo } from '../scroll.js';
 
@@ -48,8 +49,7 @@ export default function Footer() {
       <div className="footer__bar">
         <span className="footer__copy">© {new Date().getFullYear()} Pulse Event Group</span>
         <nav className="footer__legal" aria-label="Informations légales">
-          <a href="/mentions-legales">Mentions légales</a>
-          <a href="/confidentialite">Confidentialité</a>
+          {LEGAL_ORDER.map((k) => <a key={k} href={`/${k}`}>{LEGAL_PAGES[k].short}</a>)}
         </nav>
         <SocialLinks />
         <button type="button" className="footer__totop" onClick={toTop}>

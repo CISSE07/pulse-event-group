@@ -148,13 +148,12 @@ export default function Hero() {
             className="hero__copy"
             style={active ? { opacity: 1 - out, transform: `translateX(${-80 * out}px)`, visibility: out >= 1 ? 'hidden' : undefined } : undefined}
           >
-            <div className="eyebrow eyebrow--accent">AGENCE ÉVÉNEMENTIELLE</div>
+            <div className="eyebrow eyebrow--accent">PHOTOBOOTH ÉVÉNEMENTIEL</div>
             <h1 className="hero__title">
               Des événements qui font <em>vibrer</em>.
             </h1>
             <p className="lead lead--light hero__lead">
-              Mariages, soirées d’entreprise, célébrations privées : nous imaginons et orchestrons chaque détail pour
-              que vous profitiez pleinement du moment.
+              Mariages, anniversaires, soirées d’entreprise : notre borne photo et notre équipe transforment chaque invité en star de la soirée, avec des photos imprimées sur place.
             </p>
             <div className="hero__ctas">
               <a href="#contact" className="btn btn--accent">Demander un devis</a>

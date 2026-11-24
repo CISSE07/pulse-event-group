@@ -14,7 +14,7 @@ function recapRows(d) {
     ['DATE', d.date || (d.date_flexible ? 'À définir' : '')],
     ['LIEU', d.place],
     ['INVITÉS', d.guests],
-    ['BUDGET', d.budget],
+    ['DURÉE', d.duration],
   ].filter(([, v]) => v);
   return rows
     .map(([k, v]) => `<tr>
@@ -47,14 +47,14 @@ export function confirmationEmail(d, { site } = {}) {
   const name = firstName(d.name);
   const reach = { WhatsApp: 'par WhatsApp', Téléphone: 'par téléphone', Email: 'par email' }[d.reach] || 'rapidement';
   const body = `
-    <h1 style="margin:0 0 16px;font:500 30px/1.15 ${SERIF};color:${C.dark}">Merci${name ? ` ${escape(name)}` : ''}, votre <em style="color:${C.brassInk}">événement</em> est entre de bonnes mains.</h1>
+    <h1 style="margin:0 0 16px;font:500 30px/1.15 ${SERIF};color:${C.dark}">Merci${name ? ` ${escape(name)}` : ''}, votre <em style="color:${C.brassInk}">photobooth</em> est entre de bonnes mains.</h1>
     <p style="margin:0 0 16px;font:400 15px/1.65 ${SANS};color:${C.muted}">Nous avons bien reçu votre demande de devis. Voici ce que vous nous avez indiqué :</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.cream};border:1px solid ${C.line};border-radius:6px">
       <tr><td style="padding:14px 18px"><table role="presentation" cellpadding="0" cellspacing="0">${recapRows(d)}</table></td></tr>
     </table>
     <p style="margin:22px 0 10px;font:700 15px ${SANS};color:${C.dark}">La suite</p>
-    <p style="margin:0 0 8px;font:400 14px/1.6 ${SANS};color:${C.muted}"><span style="font:500 20px ${SERIF};color:${C.brass}">1</span>&nbsp;&nbsp;Nous étudions votre projet et revenons vers vous ${reach}.</p>
-    <p style="margin:0 0 18px;font:400 14px/1.6 ${SANS};color:${C.muted}"><span style="font:500 20px ${SERIF};color:${C.brass}">2</span>&nbsp;&nbsp;Nous échangeons sur vos envies, puis vous recevez une proposition et un devis détaillé.</p>
+    <p style="margin:0 0 8px;font:400 14px/1.6 ${SANS};color:${C.muted}"><span style="font:500 20px ${SERIF};color:${C.brass}">1</span>&nbsp;&nbsp;Nous vérifions la disponibilité du photobooth et revenons vers vous ${reach}.</p>
+    <p style="margin:0 0 18px;font:400 14px/1.6 ${SANS};color:${C.muted}"><span style="font:500 20px ${SERIF};color:${C.brass}">2</span>&nbsp;&nbsp;Vous recevez un devis détaillé ; votre date est réservée à sa signature et au versement de l’acompte.</p>
     <p style="margin:0 0 22px;font:400 15px/1.65 ${SANS};color:${C.muted}">Une précision à ajouter ? Répondez simplement à cet email.</p>
     ${site ? `<a href="${escape(site)}/#realisations" style="display:inline-block;background:${C.dark};color:${C.cream};text-decoration:none;font:700 14px ${SANS};padding:14px 24px;border-radius:5px">Voir nos réalisations</a>` : ''}
     <div style="height:1px;background:${C.line};margin:26px 0 16px;line-height:1px;font-size:1px">&nbsp;</div>
@@ -70,7 +70,7 @@ export function notificationEmail(d) {
   const lines = [
     ['Nom', d.name], ['Email', d.email], ['Téléphone', d.phone], ['Contact préféré', d.reach],
     ['Type', d.type], ['Date', d.date || (d.date_flexible ? 'À définir' : '')], ['Lieu', d.place],
-    ['Invités', d.guests], ['Budget', d.budget],
+    ['Invités', d.guests], ['Durée', d.duration],
   ].filter(([, v]) => v);
   const body = `
     <h1 style="margin:0 0 16px;font:500 28px ${SERIF};color:${C.dark}">Nouvelle demande de devis</h1>

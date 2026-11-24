@@ -122,7 +122,7 @@ export default function Header() {
           <a href="/#contact" className="btn btn--accent" onClick={close}>Demander un devis</a>
           <div className="header__menu-contact">
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-            <a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a>
+            {CONTACT.phones.map((p) => <a key={p} href={`tel:+33${p.replace(/\s/g, '').slice(1)}`}>{p}</a>)}
           </div>
           <SocialLinks className="header__menu-socials" />
         </div>

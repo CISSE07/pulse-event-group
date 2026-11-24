@@ -3,7 +3,7 @@
 import nodemailer from 'nodemailer';
 import { confirmationEmail, notificationEmail } from './emails.mjs';
 
-const FIELDS = ['type', 'date', 'date_flexible', 'place', 'guests', 'budget', 'message', 'name', 'email', 'phone', 'reach', 'website'];
+const FIELDS = ['type', 'date', 'date_flexible', 'place', 'guests', 'duration', 'message', 'name', 'email', 'phone', 'reach', 'website'];
 const MAX = 3000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REQUIRED_ENV = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'MAIL_FROM', 'MAIL_TO'];
@@ -41,7 +41,7 @@ export async function handleDevis(form, env) {
   const d = Object.fromEntries(FIELDS.map((k) => [k, String(form.get(k) ?? '').trim().slice(0, MAX)]));
   if (d.website) return { status: 200, body: { ok: true } }; // robot : on fait semblant d'accepter
 
-  const missing = ['type', 'guests', 'budget', 'message', 'name'].filter((k) => !d[k]);
+  const missing = ['type', 'guests', 'duration', 'message', 'name'].filter((k) => !d[k]);
   if (missing.length || !EMAIL_RE.test(d.email)) {
     console.log(`✗ Demande refusée : champs manquants (${missing.join(', ') || 'email invalide'}).`);
     return { status: 400, body: { ok: false, error: 'Champs manquants ou email invalide.', fields: missing } };
