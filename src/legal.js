@@ -23,10 +23,10 @@ export const LEGAL_PAGES = {
           'Capital social : 2,00 €',
           'Siège social : 7 Place du Moutier, 94800 Villejuif, France',
           'Immatriculation : RCS Créteil 109 357 558 — SIREN 109 357 558',
-          'N° de TVA intracommunautaire : FR62 109357558 [à vérifier sur votre mémento fiscal]',
+          'N° de TVA intracommunautaire : FR62 109357558',
           'Activité : organisation et production d’événements privés pour particuliers et entreprises',
           `E-mail : ${CONTACT_EMAIL}`,
-          'Téléphone : [à compléter si souhaité]',
+          'Téléphone : 07 68 64 95 73 ou 07 81 64 97 57',
         ],
       },
       {
