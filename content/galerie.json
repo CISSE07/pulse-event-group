@@ -1,0 +1,84 @@
+{
+  "photos": [
+    {
+      "categorie": "SOIRÉE PRIVÉE",
+      "image": "/portfolio/p6.jpg",
+      "description": "Invités en soirée privée"
+    },
+    {
+      "categorie": "LANCEMENT",
+      "image": "/portfolio/p8.jpg",
+      "description": "Piste de danse lors d’un lancement"
+    },
+    {
+      "categorie": "ENTREPRISE",
+      "image": "/portfolio/p2.jpg",
+      "description": "Dîner d’entreprise aux chandelles"
+    },
+    {
+      "categorie": "MARIAGE",
+      "image": "/portfolio/p7.jpg",
+      "description": "Décoration de table de mariage"
+    },
+    {
+      "categorie": "SOIRÉE PRIVÉE",
+      "image": "/portfolio/p1.jpg",
+      "description": "Invités qui dansent"
+    },
+    {
+      "categorie": "PHOTOBOOTH",
+      "image": "/portfolio/p3.jpg",
+      "description": "Néon Photobooth"
+    },
+    {
+      "categorie": "MARIAGE",
+      "image": "/portfolio/p5.jpg",
+      "description": "Table de réception fleurie"
+    },
+    {
+      "categorie": "GALA",
+      "image": "/portfolio/p4.jpg",
+      "description": "Soirée de gala sous les projecteurs"
+    },
+    {
+      "categorie": "MARIAGE",
+      "image": "/hero/table.jpg",
+      "description": "Longue table de mariage aux bougies"
+    },
+    {
+      "categorie": "SOIRÉE PRIVÉE",
+      "image": "/hero/soiree.jpg",
+      "description": "Soirée sous un lustre en cristal"
+    },
+    {
+      "categorie": "PHOTOBOOTH",
+      "image": "/hero/photobooth.jpg",
+      "description": "Invitée devant le fond du photobooth"
+    },
+    {
+      "categorie": "PHOTOBOOTH",
+      "image": "/galerie/photobooth-6.jpg",
+      "description": "Invitée surprise devant le photobooth et ses néons"
+    },
+    {
+      "categorie": "PHOTOBOOTH",
+      "image": "/galerie/photobooth-7.jpg",
+      "description": "Trois amies qui posent au photobooth"
+    },
+    {
+      "categorie": "REMISE DE DIPLÔME",
+      "image": "/galerie/photobooth-8.jpg",
+      "description": "Invitées devant l’arche de ballons de la remise de diplôme"
+    },
+    {
+      "categorie": "REMISE DE DIPLÔME",
+      "image": "/galerie/photobooth-9.jpg",
+      "description": "Quatre amies devant l’arche de ballons"
+    },
+    {
+      "categorie": "REMISE DE DIPLÔME",
+      "image": "/galerie/photobooth-10.jpg",
+      "description": "Groupe d’invitées en plein soleil devant les ballons"
+    }
+  ]
+}

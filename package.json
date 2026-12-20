@@ -4,21 +4,32 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "predev": "npm run images",
-    "dev": "vite",
-    "images": "node scripts/images.mjs",
-    "build": "npm run images && vite build && cp dist/index.html dist/404.html",
-    "preview": "vite preview",
-    "api": "node server/dev-server.mjs"
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "next start",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --conditions=react-server --import tsx --test --test-isolation=none tests/*.test.ts",
+    "db:migrate": "node --conditions=react-server --import tsx database/manage.ts migrate",
+    "db:user": "node --conditions=react-server --import tsx database/manage.ts user",
+    "db:check": "node --conditions=react-server --import tsx database/manage.ts check",
+    "db:verify": "node --conditions=react-server --import tsx database/verify.ts"
   },
   "dependencies": {
-    "nodemailer": "^6.10.1",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "mysql2": "^3.27.0",
+    "next": "^16.5.3",
+    "nodemailer": "^10.6.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^5.0.0",
-    "sharp": "^0.35.5",
-    "vite": "^7.1.0"
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   }
 }
