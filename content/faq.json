@@ -1,0 +1,32 @@
+{
+  "questions": [
+    {
+      "question": "Dans quelle zone intervenez-vous ?",
+      "reponse": "Nous sommes basés à Villejuif et intervenons en Île-de-France. Au-delà, le déplacement est possible : les frais sont indiqués sur le devis."
+    },
+    {
+      "question": "Combien de temps à l’avance faut-il réserver ?",
+      "reponse": "[Délai conseillé, par exemple pour un mariage et pour une soirée.] La date n’est bloquée qu’à la signature du devis et au versement de l’acompte : plus tôt vous réservez, plus vous avez de chances d’avoir la date souhaitée."
+    },
+    {
+      "question": "Quel est le tarif du photobooth ?",
+      "reponse": "Chaque prestation fait l’objet d’un devis : le prix dépend surtout de la durée, du nombre de tirages et des options choisies. [Prix « à partir de », si vous souhaitez l’afficher.]"
+    },
+    {
+      "question": "Les invités repartent-ils avec leurs photos ?",
+      "reponse": "Oui, les photos sont imprimées pendant l’événement. Vous recevez aussi l’ensemble des photos numériques sous 72 heures environ."
+    },
+    {
+      "question": "Peut-on personnaliser les photos ?",
+      "reponse": "Oui : nous créons un habillage photo (template) à votre image, avec vos couleurs, vos prénoms, votre logo ou le thème de la soirée."
+    },
+    {
+      "question": "De quoi avez-vous besoin sur place ?",
+      "reponse": "Un espace suffisant, de préférence à l’abri des intempéries, une prise électrique à proximité et un accès pour installer le matériel."
+    },
+    {
+      "question": "Êtes-vous présents pendant l’événement ?",
+      "reponse": "Oui : notre équipe installe la borne, l’anime pendant toute la prestation puis la démonte. Le matériel n’est jamais laissé seul."
+    }
+  ]
+}

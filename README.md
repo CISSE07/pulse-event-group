@@ -1,151 +1,78 @@
 # Pulse Event Group
 
-Site vitrine de **Pulse Event Group**, agence événementielle (mariages, événements d'entreprise, soirées privées, photobooth).
-Site monopage en React + Vite, avec une page par étude de cas.
+Site événementiel sous Next.js 16 (App Router), React 19 et TypeScript strict. Utiliser Node.js 22 ou 24 et npm.
 
-## Démarrer
+## Démarrage
 
-Prérequis : Node.js 20 ou plus récent.
+Installer les dépendances avec `npm ci`. Si le fichier `.env` est absent, copier `.env.example` dans `.env`. Pour tester sans envoyer de courriels, définir `MAIL_DRY_RUN=1`.
 
 ```bash
-npm install
-npm run dev       # génère les images puis lance le serveur : http://localhost:5173
-npm run build     # génère les images puis construit le site dans dist/
-npm run preview   # sert le build localement pour le vérifier
-npm run images    # régénère seulement les images optimisées
+npm run dev
 ```
 
-## Variables d'environnement
+Ouvrir http://localhost:3000. Le site et l’API de devis utilisent le même serveur.
 
-Copier `.env.example` en `.env` (non versionné) et compléter :
+## Architecture
 
-| Variable | Rôle |
-|---|---|
-| `VITE_SITE_URL` | Adresse publique du site, sans `/` final (ex. `https://pulse-event.fr`). Indispensable pour que l'image de partage s'affiche sur WhatsApp, Facebook et LinkedIn |
-| `VITE_FORM_ENDPOINT` | Adresse d'envoi du formulaire de devis (voir ci-dessous) |
+- `src/app/` contient les routes, les métadonnées, la mise en page commune et les styles globaux. Les pages légales sont générées à la compilation. L’accueil et les réalisations lisent les contenus publiés à chaque requête.
+- `src/features/` regroupe les composants par fonctionnalité (accueil, devis, mentions légales et réalisations).
+- `src/components/` contient les composants partagés. Les points d’entrée interactifs utilisent la directive `'use client'`.
+- `src/server/` gère la validation et les courriels de la route `POST /api/devis`.
+- `content/` fournit les données de démonstration de la galerie et de la FAQ en l’absence de configuration MySQL. Les coordonnées et les études de cas figurent dans `src/data.ts`. Les choix et les longueurs maximales du formulaire sont dans `src/features/devis/options.ts`. Les textes légaux figurent dans `src/legal.ts`.
 
-## Configuration
+## Gestion du contenu du site
 
-### Formulaire de devis
+La migration `002_site_content.sql` importe la galerie, le diaporama et la FAQ d’origine. Une fois MySQL configuré, les changements se font avec un compte administrateur.
 
-Le formulaire envoie les demandes à l'adresse `VITE_FORM_ENDPOINT` :
+- `/admin/photos` permet d’ajouter ou de remplacer les clichés de la galerie et de modifier leur catégorie et leur texte alternatif. Les huit premières photos publiées forment la mosaïque. Les clichés au-delà de la spirale apparaissent dans la grille. Les adresses des réalisations restent stables lors du classement ou du changement de catégorie.
+- `/admin/photos?zone=hero` gère le diaporama d’accueil indépendamment de la galerie. Conserver au moins une photo publiée dans chaque section photo.
+- `/admin/faq` gère les questions et les réponses en texte simple. La section publique disparaît si aucune question n’est publiée.
 
-- Avec [Formspree](https://formspree.io) (gratuit pour démarrer) : créer un formulaire, copier son adresse, puis relancer `npm run dev` ou `npm run build`.
-- Sans cette variable, le formulaire ouvre la messagerie du visiteur avec la demande déjà rédigée.
-- Les champs envoyés sont `type`, `date`, `date_flexible`, `place`, `guests`, `budget`, `message`, `name`, `email`, `phone` et `reach`. Un champ caché `website` sert de piège anti-robots.
+Un ajout reste en brouillon sauf si « Publier immédiatement » est coché. Modifier une fiche publiée met le site à jour dès l’enregistrement. Pour préparer une modification en privé, masquer la fiche avant de la modifier. Les flèches changent l’ordre. La suppression est définitive et nécessite une confirmation.
 
-### Coordonnées, réseaux, prise de rendez-vous
+Les fichiers JPEG, PNG et WebP fixes sont limités à 4 Mo et 40 mégapixels. Le serveur redimensionne chaque photo à 2 000 pixels maximum sur le grand côté et conserve la version WebP dans MySQL. Inclure les données binaires dans les sauvegardes. Conserver séparément les originaux haute définition. Le retrait d’une publication ne supprime pas les copies déjà téléchargées ou conservées en cache.
 
-Tout est dans `src/data.js` :
+## Images statiques
 
-| Constante | Rôle |
-|---|---|
-| `CONTACT.email`, `CONTACT.phone`, `CONTACT.city` | Coordonnées affichées dans le contact et le menu mobile |
-| `CONTACT.whatsapp` | Numéro au format international sans `+` ni espaces (ex. `33612345678`). Fait apparaître le bouton WhatsApp |
-| `CONTACT.booking` | Lien de prise de rendez-vous (ex. Calendly). Fait apparaître le bouton « Réserver un appel » |
-| `SOCIALS` | Liens Instagram, Facebook et TikTok (`'#'` par défaut) |
+Les images initiales restent dans `public/` pour préserver les liens existants. `next/image` produit les tailles adaptées à la demande.
 
-## Modifier le contenu
+Les icônes restent dans `public/`. Next.js génère l’aperçu de partage de 1200 × 630 pixels avec `src/app/opengraph-image.tsx` et les photos de `public/hero/`. L’ancien aperçu reste accessible à `/og-image.jpg`.
 
-Le contenu est centralisé dans **`src/data.js`**. Les valeurs entre crochets (`[EMAIL]`, `[Lieu]`, `[Prénom Nom]`…) sont des emplacements à remplacer.
+## Vérifications et protection des devis
 
-| Constante | Contenu |
-|---|---|
-| `HERO_SLIDES` | Les 3 visuels du cadre animé du hero. Ajouter `video: '/hero/showreel.mp4'` pour afficher une vidéo à la place de la photo (format conseillé : vertical 4:5, MP4 H.264, muet, moins de 4 Mo) |
-| `GALLERY_EVENTS` | Les événements de la galerie. Les 8 premiers forment aussi la mosaïque du hero |
-| `HERO_MOSAIC` | Position et taille des 8 photos de la mosaïque |
-| `SERVICES` | Les cartes Prestations |
-| `PROCESS` | Les 4 étapes de « Comment on travaille » |
-| `TESTIMONIALS` | Les témoignages clients |
-| `PARTNERS` | Logos clients ou lieux partenaires : `{ name, logo: '/logos/xxx.svg' }` |
-| `CASE_STUDIES` | Contenu des pages d'études de cas, par identifiant (un exemple commenté est dans le fichier) |
-| `FORM` | Choix proposés dans le formulaire (types, invités, budgets) |
+- `npm run typecheck` génère les types des routes et vérifie le projet avec TypeScript strict.
+- `npm test` teste le traitement des devis avec les envois désactivés.
+- `POST /api/devis` accepte les formulaires multipart et URL-encodés jusqu’à 32 Kio. Le serveur vérifie les champs et refuse les fichiers, les champs en double et les requêtes provenant d’un autre site.
+- Chaque instance accepte au maximum 3 demandes par adresse de destination et 30 demandes au total sur 60 secondes. Les compteurs en mémoire sont réinitialisés au redémarrage. Pour une limite commune à plusieurs instances, utiliser un compteur partagé ou une règle chez l’hébergeur.
+- Les contrôles de cette API concernent le point d’envoi local. Un service de formulaire externe applique ses propres contrôles.
+- Conserver les identifiants SMTP dans les variables du serveur. Le mode de simulation prépare les messages sans les envoyer ni afficher leur contenu. En production, utiliser un serveur SMTP compatible TLS.
 
-### Images
+## Production
 
-Les photos sources (JPG ou PNG, au moins 1600 px de large si possible) vont dans **`images/`**. Elles se référencent dans `data.js` comme si elles étaient à la racine : `images/portfolio/p1.jpg` s'écrit `/portfolio/p1.jpg`.
+Définir `SITE_URL` avec le domaine public avant de compiler. Configurer les variables SMTP et MAIL décrites dans `.env.example` sur le serveur. Pour activer les envois réels, définir `MAIL_DRY_RUN=0`.
 
-`npm run images` (lancé automatiquement par `dev` et `build`) les convertit en WebP en 480, 960 et 1600 px dans `public/`. Ces fichiers générés ne sont pas versionnés. Le composant `Img.jsx` laisse ensuite le navigateur charger la plus petite taille suffisante.
+Après `npm run db:migrate`, un administrateur peut modifier le nom et l’adresse d’expédition dans **Administration → Paramètres**. Les deux messages de devis utilisent `MAIL_FROM_NAME` et `MAIL_FROM` jusqu’au premier enregistrement. Choisir une adresse autorisée par le compte SMTP. `MAIL_TO` reste la destination des notifications et des réponses des clients.
 
-Les autres fichiers statiques (logos SVG, vidéo, icônes) vont directement dans `public/`.
+`FORM_ENDPOINT` désigne l’adresse publique du formulaire. Par défaut, le site utilise `/api/devis`. Une valeur vide ouvre la messagerie du visiteur. Les anciens noms `VITE_FORM_ENDPOINT` et `VITE_SITE_URL` restent acceptés pour la migration des pages.
 
-### Pages légales et FAQ
-
-- Les textes des pages `/mentions-legales` et `/confidentialite` sont dans `src/legal.js`. Ce sont des modèles, qui décrivent ce que fait réellement le site (formulaire, absence de cookies de suivi, polices Google). Ils sont à compléter et à faire relire.
-- Les questions fréquentes sont dans `FAQ` (`src/data.js`).
-
-### Icônes et image de partage
-
-- `public/favicon.svg` est l'icône d'onglet. Après l'avoir modifiée, `node scripts/favicons.mjs` régénère `favicon.ico`, `apple-touch-icon.png` et `icon-512.png`.
-- `public/og-image.jpg` (1200 × 630) est l'aperçu affiché quand on partage le site. Son modèle est `scripts/og/og.html` : le modifier, puis en refaire une capture à 1200 × 630.
-
-## Ce que fait le site
-
-L'accueil enchaîne : écran d'ouverture → hero → mosaïque puis spirale (galerie) → Prestations → Comment on travaille → Photobooth → Témoignages → Contact → footer.
-
-- **Écran d'ouverture** (`Loader.jsx`) : le logo et une ligne de pouls dorée. Affiché une fois par visite.
-- **Hero épinglé** (`Hero.jsx`, `HeroReel.jsx`) : sur grand écran, le hero reste fixe pendant le scroll. Le cadre photo rejoint le centre, la mosaïque se forme, puis les photos s'enroulent en une spirale que le scroll fait tourner. Un clic sur une photo ouvre sa fiche (`GalleryDetail.jsx`).
-  - La durée du blocage se règle avec `PIN_SCREENS` (en hauteurs d'écran).
-  - Le découpage de l'animation se règle avec l'objet `T` de `HeroReel.jsx`.
-- **Galerie mobile** (`Gallery.jsx`) : sur mobile, ou si le visiteur a demandé moins d'animations, la spirale est remplacée par une grille de photos.
-- **Études de cas** (`CaseStudy.jsx`) : une page par événement, à l'adresse `/realisations/<identifiant>` (ex. `/realisations/mariage-04`). L'identifiant est généré à partir de la catégorie et de la position dans `GALLERY_EVENTS`.
-- **Formulaire en 3 étapes** (`Contact.jsx`, `DatePicker.jsx`) : validation champ par champ et calendrier sur mesure en français.
-- **Header** (`Header.jsx`) : se cache au scroll vers le bas et réapparaît au scroll vers le haut. Un point doré suit la section en cours. Sur mobile, le menu s'ouvre en plein écran.
-- **FAQ** (`Faq.jsx`) : questions en accordéon, avant le formulaire.
-- **Pages légales** (`LegalPage.jsx`) : `/mentions-legales` et `/confidentialite`.
-- **Footer** (`Footer.jsx`) : le mot « PULSE » se remplit d'or au scroll, puis bat une fois arrivé en bas.
-- **Bouton devis fixe** (`StickyCta.jsx`) : sur mobile uniquement.
-
-### Accessibilité
-
-- Les effets de scroll et les animations sont désactivés quand le système demande moins d'animations (`prefers-reduced-motion`).
-- Le menu, la fiche de la galerie et le calendrier se ferment avec Échap.
-- Le calendrier et la fiche de la galerie se pilotent aussi au clavier.
-
-## Organisation du code
-
-```
-src/
-  main.jsx          point d'entrée
-  App.jsx           choix de la page (accueil ou étude de cas) et ordre des sections
-  data.js           tout le contenu
-  legal.js          textes des pages légales
-  hooks.js          hooks partagés (mouvement réduit, taille d'un élément, visibilité, mode épinglé)
-  index.css         styles : variables de couleurs en haut (--dark, --cream, --accent…)
-  components/       une section ou un élément d'interface par fichier
-images/             photos sources (converties par npm run images)
-public/             fichiers servis tels quels : favicon, image de partage, + images générées
-scripts/
-  images.mjs        conversion des photos en WebP
-  favicons.mjs      génération des icônes
-  og/og.html        modèle de l'image de partage
+```bash
+npm run build
+npm start
 ```
 
-Il n'y a pas de bibliothèque de routage : `App.jsx` lit l'adresse de la page. Les liens internes sont de simples liens HTML (`/#contact`, `/realisations/...`).
+Sur Vercel, choisir Next.js et conserver le répertoire de sortie par défaut. La commande de compilation est `npm run build`. Recompiler après modification des variables utilisées par les pages statiques. Les publications depuis le back-office ne demandent aucune compilation.
 
-## Déploiement
+## Back-office de l’agence
 
-`npm run build` produit un site statique dans `dist/`, à servir tel quel.
+Le serveur MySQL 8.4 est externe à l’application. Les requêtes SQL utilisent le pilote `mysql2`. La base doit être créée avant la migration, avec le jeu de caractères `utf8mb4`.
 
-- Le build copie `index.html` en `404.html`, pour que les adresses `/realisations/...`, `/mentions-legales` et `/confidentialite` fonctionnent sur un hébergement statique (GitLab Pages, Netlify, etc.).
-- Les chemins sont absolus (`/hero/...`, `/realisations/...`) : le site doit être servi **à la racine d'un domaine** (ex. `pulse-event.fr`). Sur une adresse GitLab Pages de projet du type `cisse07.gitlab.io/purse-event-group/`, il faudrait adapter l'option `base` de Vite et les chemins.
+1. Renseigner `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` et `DB_PASSWORD` dans `.env`. Pour une connexion locale par socket, renseigner `DB_SOCKET`. Réserver les droits de création de tables au compte de migration. Le compte applicatif doit pouvoir lire et modifier les données.
+2. Exécuter `npm run db:check` pour contrôler la cible et `npm run db:migrate` pour appliquer les fichiers de `database/migrations/`. La table `schema_versions` conserve les migrations effectuées. Ajouter un nouveau fichier numéroté pour toute évolution.
+3. Créer le premier compte avec `npm run db:user -- adresse@example.com "Prénom Nom" admin`, en remplaçant l’adresse et le nom. Le terminal demande le mot de passe deux fois, en saisie masquée. Les rôles acceptés sont `admin`, `commercial` et `operations`.
+4. Relancer Next.js et ouvrir `/admin`. L’administration utilise des sessions de huit heures. En production, utiliser HTTPS.
 
-## Photos et licences
+Le profil commercial gère les prospects. Le profil opérations gère les réservations et la maintenance. Les deux peuvent consulter et créer des clients et des événements. Le journal est réservé aux administrateurs. Les horaires des prestations sont saisis en heure locale de Paris. Les budgets prévisionnels sont enregistrés en centimes.
 
-Les photos actuelles viennent d'[Unsplash](https://unsplash.com/license) (usage commercial libre) et servent à remplir le site en attendant les photos des vrais événements :
+Lorsque MySQL est configuré, les demandes de `/api/devis` sont enregistrées avant l’envoi des courriels. Un échec de notification est indiqué sur la fiche du prospect. Une panne de la base entraîne une réponse 503. Sans configuration MySQL, seul l’envoi par courriel est utilisé. Le mode `MAIL_DRY_RUN=1` simule les courriels mais conserve les demandes dans le CRM si MySQL est actif.
 
-- Hero : Aleksandr Popov (@5tep5), M F (@mfe1), iCanvas Booth (@icanvasphotobooth).
-- Mosaïque et galerie : photos Unsplash libres de droits.
-
-## À compléter avant la mise en ligne
-
-- [ ] Email, téléphone, ville (`CONTACT`)
-- [ ] Liens des réseaux sociaux (`SOCIALS`)
-- [ ] `VITE_FORM_ENDPOINT` pour recevoir les demandes
-- [ ] Photos des prestations (`SERVICES`, encore des emplacements beiges)
-- [ ] Photos et vidéo des vrais événements (hero, galerie)
-- [ ] Témoignages et logos partenaires
-- [ ] Contenu des études de cas (`CASE_STUDIES`)
-- [ ] `VITE_SITE_URL` (aperçu des liens partagés)
-- [ ] Textes des pages légales (`src/legal.js`), à faire relire
-- [ ] Réponses de la FAQ (`FAQ`)
+`npm run db:verify` teste la conversion en client, les conflits de planning et la maintenance dans une transaction annulée. Les compteurs de clés automatiques peuvent avancer. `npm test` ne nécessite aucune connexion MySQL.
