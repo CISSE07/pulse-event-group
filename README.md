@@ -71,6 +71,10 @@ Le serveur MySQL 8.4 est externe à l’application. Les requêtes SQL utilisent
 3. Créer le premier compte avec `npm run db:user -- adresse@example.com "Prénom Nom" admin`, en remplaçant l’adresse et le nom. Le terminal demande le mot de passe deux fois, en saisie masquée. Les rôles acceptés sont `admin`, `commercial` et `operations`.
 4. Relancer Next.js et ouvrir `/admin`. L’administration utilise des sessions de huit heures. En production, utiliser HTTPS.
 
+### Protection anti-robot de la connexion
+
+Le formulaire de connexion utilise Cloudflare Turnstile. Créer un widget dans le tableau de bord Cloudflare (Turnstile → Add widget), y autoriser le domaine du site, puis renseigner `TURNSTILE_SITE_KEY` et `TURNSTILE_SECRET_KEY` sur le serveur et le redémarrer. Sans ces deux variables, la vérification est désactivée. Si une seule est renseignée, ou si Cloudflare est injoignable, la connexion est refusée. Des clés de test pour le développement figurent dans `.env.example`.
+
 Le profil commercial gère les prospects. Le profil opérations gère les réservations et la maintenance. Les deux peuvent consulter et créer des clients et des événements. Le journal est réservé aux administrateurs. Les horaires des prestations sont saisis en heure locale de Paris. Les budgets prévisionnels sont enregistrés en centimes.
 
 Lorsque MySQL est configuré, les demandes de `/api/devis` sont enregistrées avant l’envoi des courriels. Un échec de notification est indiqué sur la fiche du prospect. Une panne de la base entraîne une réponse 503. Sans configuration MySQL, seul l’envoi par courriel est utilisé. Le mode `MAIL_DRY_RUN=1` simule les courriels mais conserve les demandes dans le CRM si MySQL est actif.
