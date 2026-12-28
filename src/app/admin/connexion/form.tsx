@@ -4,15 +4,17 @@ import { useState, type KeyboardEvent } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Icon } from '../icons';
 import { login } from '../actions';
+import TurnstileWidget from './turnstile';
 
-function Submit({ configured }: { configured: boolean }) {
+function Submit({ ready }: { ready: boolean }) {
   const { pending } = useFormStatus();
-  return <button type="submit" className="primary" disabled={!configured || pending}>
+  return <button type="submit" className="primary" disabled={!ready || pending}>
     {pending ? 'Connexion en cours…' : 'Se connecter'} <Icon name="arrow"/>
   </button>;
 }
 
-export default function SignInForm({ configured }: { configured: boolean }) {
+export default function SignInForm({ configured, siteKey }: { configured: boolean; siteKey: string }) {
+  const [verified,setVerified] = useState(false);
   const [visible,setVisible] = useState(false);
   const [caps,setCaps] = useState(false);
   function checkCaps(event: KeyboardEvent<HTMLInputElement>) {
@@ -43,6 +45,7 @@ export default function SignInForm({ configured }: { configured: boolean }) {
       </div>
       {caps && <p id="caps-warning" role="status">Le verrouillage des majuscules est activé.</p>}
     </div>
-    <Submit configured={configured}/>
+    {configured && siteKey && <TurnstileWidget siteKey={siteKey} onVerified={setVerified}/>}
+    <Submit ready={configured && (!siteKey || verified)}/>
   </form>;
 }

@@ -8,6 +8,7 @@ import { requireStaff } from '@/server/auth/guards';
 import { startSession, endSession } from '@/server/auth/session';
 import { verifyPassword } from '@/server/auth/password';
 import { allowLogin } from '@/server/security/rate-limit';
+import { verifyTurnstile } from '@/server/security/turnstile';
 import { audit } from '@/server/security/audit-log';
 import { databaseConfigured } from '@/server/database/pool';
 import { execute, query } from '@/server/database/query';
@@ -22,7 +23,9 @@ export async function login(form: FormData) {
   if (!databaseConfigured()) redirect('/admin/connexion?erreur=base');
   try {
     if (email.length <= 254 && typeof password === 'string' && password.length <= 128) {
-      if (!await allowLogin(email)) error = 'limite';
+      // Avant le compteur, pour qu’un robot ne puisse pas bloquer un compte.
+      if (!await verifyTurnstile(form.get('cf-turnstile-response'))) error = 'robot';
+      else if (!await allowLogin(email)) error = 'limite';
       else {
         const [staff] = await query<{ id: number; password_hash: string }>(
           'SELECT id,password_hash FROM staff WHERE email=? AND active=1', [email]);
@@ -32,7 +35,10 @@ export async function login(form: FormData) {
         }
       }
     }
-  } catch { error = 'base'; }
+  } catch (cause) {
+    if (cause instanceof Error && cause.message.startsWith('Turnstile')) console.error(cause.message);
+    error = 'base';
+  }
   redirect(error ? '/admin/connexion?erreur=' + error : '/admin');
 }
 
